@@ -3,6 +3,7 @@ const app = express();
 
 app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
     { id:1, code:"JE01", name:"東京駅"},
@@ -26,18 +27,318 @@ let station2 = [
   { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市git pushモノレール", passengers:16602, distance:39.0 },
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
+
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
 });
 
+// Create
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect('/public/keiyo2_new.html');
+});
+
+// Read
 app.get("/keiyo2/:number", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   const number = req.params.number;
   const detail = station2[ number ];
-  res.render('keiyo2_detail', {data: detail} );
+  res.render('keiyo2_detail', {id: number, data: detail} );
 });
 
+// Delete
+app.get("/keiyo2/delete/:number", (req, res) => {
+  // 本来は削除の確認ページを表示する
+  // 本来は削除する番号が存在するか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2' );
+});
+
+// Create
+app.post("/keiyo2", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const id = station2.length + 1;
+  const code = req.body.code;
+  const name = req.body.name;
+  const change = req.body.change;
+  const passengers = req.body.passengers;
+  const distance = req.body.distance;
+  station2.push( { id: id, code: code, name: name, change: change, passengers: passengers, distance: distance } );
+  console.log( station2 );
+  res.render('keiyo2', {data: station2} );
+});
+
+// Edit
+app.get("/keiyo2/edit/:number", (req, res) => {
+  // 本来ならここにDBとのやり取りが入る
+  const number = req.params.number;
+  const detail = station2[ number ];
+  res.render('keiyo2_edit', {id: number, data: detail} );
+});
+
+// Update
+app.post("/keiyo2/update/:number", (req, res) => {
+  // 本来は変更する番号が存在するか，各項目が正しいか厳重にチェックする
+  // 本来ならここにDBとのやり取りが入る
+  station2[req.params.number].code = req.body.code;
+  station2[req.params.number].name = req.body.name;
+  station2[req.params.number].change = req.body.change;
+  station2[req.params.number].passengers = req.body.passengers;
+  station2[req.params.number].distance = req.body.distance;
+  console.log( station2 );
+  res.redirect('/keiyo2' );
+});
+
+let beatboxer = [
+  {
+    id: 1,
+    name: "RIVER'",
+    country: "フランス・コロンビア",
+    preliminary: 4,
+    technique: "アルペジオ",
+    achievement: "Grand Beatbox Battle 2023 1st Place (Solo)",
+    result: "1位"
+  },
+  {
+    id: 2,
+    name: "D-low",
+    country: "イギリス",
+    preliminary: 7,
+    technique: "D-lowジッパー",
+    achievement: "Grand Beatbox Battle 2019 1st Place (Solo)",
+    result: "2位"
+  },
+  {
+    id: 3,
+    name: "BlackRoll",
+    country: "イタリア",
+    preliminary: 6,
+    technique: "ファートベース",
+    achievement: "Florida Beatbox Battle 2025 1st Place (Solo)",
+    result: "3位"
+  },
+  {
+    id: 4,
+    name: "KAJI",
+    country: "日本",
+    preliminary: 1,
+    technique: "ケノゼンベース",
+    achievement: "Beatland Beatbox Battle 2023 1st Place (Solo)",
+    result: "4位"
+  },
+  {
+    id: 5,
+    name: "Astron",
+    country: "アルゼンチン・チリ",
+    preliminary: 3,
+    technique: "ホイッスル",
+    achievement: "Maestro Beatbox America 2026 1st Place (Solo)",
+    result: "Top8"
+  },
+  {
+    id: 6,
+    name: "Footbox G",
+    country: "ベルギー",
+    preliminary: 2,
+    technique: "スピットスネア",
+    achievement: "6th Beatbox Battle World Championship 1st Place (Men Solo)",
+    result: "Top8"
+  },
+  {
+    id: 7,
+    name: "H-has",
+    country: "韓国",
+    preliminary: 8,
+    technique: "ピッチコントロール",
+    achievement: "Korea Beatbox Championship 2024 1st Place (Solo)",
+    result: "Top8"
+  },
+  {
+    id: 8,
+    name: "King Inertia",
+    country: "アメリカ",
+    preliminary: 5,
+    technique: "インワードベース",
+    achievement: "German Beatbox Championship 2026 1st Place (Solo Global)",
+    result: "Top8"
+  }
+];
+
+// GBB2026 選手一覧
+app.get("/gbb2026", (req, res) => {
+  res.render('gbb2026', {data: beatboxer});
+});
+
+// 新規登録フォーム
+app.get("/gbb2026/new", (req, res) => {
+  res.render('gbb2026_form', {
+    data: {},
+    action: "/gbb2026",
+    title: "選手の新規登録"
+  });
+});
+
+// 新規登録処理
+app.post("/gbb2026", (req, res) => {
+  const newData = {
+    id: beatboxer.length + 1,
+    name: req.body.name,
+    country: req.body.country,
+    preliminary: req.body.preliminary,
+    technique: req.body.technique,
+    achievement: req.body.achievement,
+    result: req.body.result
+  };
+
+  beatboxer.push(newData);
+  res.redirect("/gbb2026");
+});
+
+// 編集フォーム
+app.get("/gbb2026/:number/edit", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = beatboxer.find(x => x.id === number);
+
+  if (!detail) return res.redirect("/gbb2026");
+
+  res.render('gbb2026_form', {
+    data: detail,
+    action: "/gbb2026/" + number + "/update",
+    title: "選手情報の編集"
+  });
+});
+
+// 更新処理
+app.post("/gbb2026/:number/update", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = beatboxer.find(x => x.id === number);
+
+  if (!detail) return res.redirect("/gbb2026");
+
+  detail.name = req.body.name;
+  detail.country = req.body.country;
+  detail.preliminary = req.body.preliminary;
+  detail.technique = req.body.technique;
+  detail.achievement = req.body.achievement;
+  detail.result = req.body.result;
+
+  res.redirect("/gbb2026/" + number);
+});
+
+// 削除処理
+app.post("/gbb2026/:number/delete", (req, res) => {
+  const number = Number(req.params.number);
+
+  beatboxer = beatboxer.filter(x => x.id !== number);
+
+  res.redirect("/gbb2026");
+});
+
+// 選手詳細
+app.get("/gbb2026/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = beatboxer.find(x => x.id === number);
+
+  if (!detail) return res.redirect("/gbb2026");
+
+  res.render('gbb2026_detail', {data: detail});
+});
+
+// GBB Solo 歴代優勝者データ
+
+let champions = [
+  { id:1, year:2009, name:"Marzel", country:"スイス", note:"" },
+  { id:2, year:2010, name:"Marzel", country:"スイス", note:"" },
+  { id:3, year:2011, name:"SkilleR", country:"ブルガリア", note:"" },
+  { id:4, year:2012, name:"Ball-Zee", country:"イギリス", note:"" },
+  { id:5, year:2013, name:"Dharni", country:"シンガポール", note:"" },
+  { id:6, year:2014, name:"Dharni", country:"シンガポール", note:"" },
+  { id:7, year:2015, name:"Gene Shinozaki", country:"アメリカ", note:"" },
+  { id:8, year:2016, name:"Kenny Urban", country:"アメリカ", note:"" },
+  { id:9, year:2017, name:"NaPoM", country:"アメリカ", note:"" },
+  { id:10, year:2018, name:"Codfish", country:"オーストラリア", note:"" },
+  { id:11, year:2019, name:"D-low", country:"イギリス", note:"" },
+  { id:12, year:2020, name:"Zer0", country:"アゼルバイジャン", note:"オンライン大会" },
+  { id:13, year:2021, name:"Colaps", country:"フランス", note:"" },
+  { id:14, year:2023, name:"RIVER'", country:"フランス・コロンビア", note:"" },
+  { id:15, year:2024, name:"Julard", country:"フランス", note:"" },
+  { id:16, year:2025, name:"PACMax", country:"フランス", note:"" },
+  { id:17, year:2026, name:"RIVER'", country:"フランス・コロンビア", note:"" }
+];
+
+// 一覧表示
+app.get("/gbb_history", (req, res) => {
+  res.render('gbb_history', {data: champions});
+});
+
+// 新規登録フォーム
+app.get("/gbb_history/new", (req, res) => {
+  res.render('gbb_history_form', {
+    data: {},
+    action: "/gbb_history",
+    title: "新規登録"
+  });
+});
+
+// 新規登録処理
+app.post("/gbb_history", (req, res) => {
+  const newData = {
+    id: champions.length > 0 ? Math.max(...champions.map(x => x.id)) + 1 : 1,
+    year: Number(req.body.year),
+    name: req.body.name,
+    country: req.body.country,
+    note: req.body.note
+  };
+
+  champions.push(newData);
+
+  res.redirect("/gbb_history");
+});
+
+// 編集フォーム
+app.get("/gbb_history/:id/edit", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = champions.find(x => x.id === id);
+
+  res.render('gbb_history_form', {
+    data: detail,
+    action: "/gbb_history/" + id + "/update",
+    title: "編集"
+  });
+});
+
+// 更新処理
+app.post("/gbb_history/:id/update", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = champions.find(x => x.id === id);
+
+  if (detail) {
+    detail.year = Number(req.body.year);
+    detail.name = req.body.name;
+    detail.country = req.body.country;
+    detail.note = req.body.note;
+  }
+
+  res.redirect("/gbb_history/" + id);
+});
+
+// 削除処理
+app.post("/gbb_history/:id/delete", (req, res) => {
+  const id = Number(req.params.id);
+
+  champions = champions.filter(x => x.id !== id);
+
+  res.redirect("/gbb_history");
+});
+
+// 詳細表示
+app.get("/gbb_history/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = champions.find(x => x.id === id);
+
+  res.render('gbb_history_detail', {data: detail});
+});
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";

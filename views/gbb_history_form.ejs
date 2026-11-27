@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+</head>
+<body>
+
+  <h2><%= title %></h2>
+
+  <form action="<%= action %>" method="post">
+
+    <p>
+      年度：
+      <input type="number" name="year"
+             value="<%= data.year || '' %>">
+    </p>
+
+    <p>
+      優勝者：
+      <input type="text" name="name"
+             value="<%= data.name || '' %>">
+    </p>
+
+    <p>
+      国籍：
+      <input type="text" name="country"
+             value="<%= data.country || '' %>">
+    </p>
+
+    <p>
+      備考：
+      <input type="text" name="note"
+             value="<%= data.note || '' %>">
+    </p>
+
+    <button type="submit">登録・更新</button>
+
+  </form>
+
+  <br>
+
+  <a href="/gbb_history">一覧に戻る</a>
+
+</body>
+</html>

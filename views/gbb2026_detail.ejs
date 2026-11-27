@@ -1,0 +1,29 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %></title>
+</head>
+<body>
+  <h2><%= data.name %>の詳細</h2>
+  <table>
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>ID</td><td><%= data.id %></td></tr>
+    <tr><td>選手名</td><td><%= data.name %></td></tr>
+    <tr><td>国籍</td><td><%= data.country %></td></tr>
+    <tr><td>予選順位</td><td><%= data.preliminary %>位</td></tr>
+    <tr><td>得意技</td><td><%= data.technique %></td></tr>
+    <tr><td>過去の実績</td><td><%= data.achievement %></td></tr>
+    <tr><td>今大会の結果</td><td><%= data.result %></td></tr>
+  </table>
+
+編集
+
+  <form action="/gbb2026/<%= data.id %>/delete" method="POST">
+    <input type="submit" value="削除">
+  </form>
+
+選手一覧に戻る
+
+</body>
+</html>

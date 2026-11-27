@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>GBB Solo 歴代優勝者</title>
+</head>
+<body>
+
+  <h2>GBB Solo 歴代優勝者一覧</h2>
+
+  <a href="/gbb_history/new">新規登録</a>
+
+  <table border="1">
+    <tr>
+      <th>年度</th>
+      <th>優勝者</th>
+      <th>国籍</th>
+    </tr>
+
+    <% for(let row of data) { %>
+    <tr>
+      <td><%= row.year %></td>
+      <td>
+        <a href="/gbb_history/<%= row.id %>">
+          <%= row.name %>
+        </a>
+      </td>
+      <td><%= row.country %></td>
+    </tr>
+    <% } %>
+
+  </table>
+
+</body>
+</html>

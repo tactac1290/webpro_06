@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>優勝者詳細</title>
+</head>
+<body>
+
+  <h2>GBB Solo 優勝者詳細</h2>
+
+  <table border="1">
+    <tr>
+      <th>年度</th>
+      <td><%= data.year %></td>
+    </tr>
+
+    <tr>
+      <th>優勝者</th>
+      <td><%= data.name %></td>
+    </tr>
+
+    <tr>
+      <th>国籍</th>
+      <td><%= data.country %></td>
+    </tr>
+
+    <tr>
+      <th>備考</th>
+      <td><%= data.note %></td>
+    </tr>
+  </table>
+
+  <br>
+
+  <a href="/gbb_history/<%= data.id %>/edit">編集</a>
+
+  <form action="/gbb_history/<%= data.id %>/delete"
+        method="post">
+    <button type="submit">削除</button>
+  </form>
+
+  <br>
+
+  <a href="/gbb_history">一覧に戻る</a>
+
+</body>
+</html>
