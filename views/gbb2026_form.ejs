@@ -6,55 +6,39 @@
 </head>
 <body>
   <h2><%= title %></h2>
+
   <form action="<%= action %>" method="POST">
     <table border="1">
-      <tr>
-        <th>項目</th>
-        <th>データ</th>
-      </tr>
+      <tr><th>項目</th><th>データ</th></tr>
       <tr>
         <td>選手名</td>
-        <td>
-          <input type="text" name="name" value="<%= data.name || '' %>">
-        </td>
+        <td><input type="text" name="name" value="<%= data.name || '' %>" required></td>
       </tr>
       <tr>
         <td>国籍</td>
-        <td>
-          <input type="text" name="country" value="<%= data.country || '' %>">
-        </td>
+        <td><input type="text" name="country" value="<%= data.country || '' %>" required></td>
       </tr>
       <tr>
         <td>予選順位</td>
-        <td>
-          <input type="number" name="preliminary" value="<%= data.preliminary || '' %>">
-        </td>
+        <td><input type="number" name="preliminary" value="<%= data.preliminary || '' %>" required></td>
       </tr>
       <tr>
         <td>得意技</td>
-        <td>
-          <input type="text" name="technique" value="<%= data.technique || '' %>">
-        </td>
+        <td><input type="text" name="technique" value="<%= data.technique || '' %>"></td>
       </tr>
       <tr>
         <td>過去の実績</td>
-        <td>
-          <input type="text" name="achievement" value="<%= data.achievement || '' %>">
-        </td>
+        <td><input type="text" name="achievement" value="<%= data.achievement || '' %>"></td>
       </tr>
       <tr>
         <td>今大会の結果</td>
-        <td>
-          <input type="text" name="result" value="<%= data.result || '' %>">
-        </td>
+        <td><input type="text" name="result" value="<%= data.result || '' %>"></td>
       </tr>
     </table>
-<p>
-  <input type="submit" value="登録・更新">
-</p>
+
+    <p><input type="submit" value="登録・更新"></p>
   </form>
-  <p>
-    <a href="/gbb2026">選手一覧に戻る</a>
-  </p>
+
+  <p><a href="/gbb2026">選手一覧に戻る</a></p>
 </body>
 </html>

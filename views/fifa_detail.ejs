@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.country %>の詳細</title>
+</head>
+<body>
+  <h2><%= data.country %>の詳細</h2>
+  <table border="1">
+    <tr><th>項目</th><th>データ</th></tr>
+    <tr><td>国名</td><td><%= data.country %></td></tr>
+    <tr><td>FIFAランキングポイント</td><td><%= Number(data.points).toFixed(2) %></td></tr>
+    <tr><td>順位</td><td><%= data.rank %>位</td></tr>
+    <tr><td>所属大陸連盟</td><td><%= data.confederation %></td></tr>
+    <tr><td>ワールドカップ優勝回数</td><td><%= data.worldCupWins !== undefined ? data.worldCupWins : (data.wcWins !== undefined ? data.wcWins : 0) %>回</td></tr>
+  </table>
+  <p><a href="/fifa/<%= data.id %>/edit">編集</a></p>
+  <form action="/fifa/<%= data.id %>/delete" method="POST">
+    <input type="submit" value="削除" onclick="return confirm('この代表チームを削除しますか？')">
+  </form>
+  <p><a href="/fifa">ランキング一覧に戻る</a></p>
+</body>
+</html>

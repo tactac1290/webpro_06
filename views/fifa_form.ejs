@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= title %></title>
+</head>
+<body>
+  <h2><%= title %></h2>
+  <form action="<%= action %>" method="POST">
+    <table border="1">
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>国名</td><td><input type="text" name="country" value="<%= data.country || '' %>" required></td></tr>
+      <tr><td>FIFAランキングポイント</td><td><input type="number" name="points" step="0.01" min="0" value="<%= data.points !== undefined ? data.points : '' %>" required></td></tr>
+      <tr><td>順位</td><td><input type="number" name="rank" min="1" value="<%= data.rank || '' %>" required></td></tr>
+      <tr><td>所属大陸連盟</td><td><input type="text" name="confederation" value="<%= data.confederation || '' %>" placeholder="例：UEFA（欧州サッカー連盟）" required></td></tr>
+      <tr><td>ワールドカップ優勝回数</td><td><input type="number" name="worldCupWins" min="0" value="<%= data.worldCupWins !== undefined ? data.worldCupWins : '' %>" required></td></tr>
+    </table>
+    <p><input type="submit" value="登録・更新"></p>
+  </form>
+  <p><a href="/fifa">ランキング一覧に戻る</a></p>
+</body>
+</html>

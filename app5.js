@@ -245,50 +245,172 @@ app.get("/gbb2026/:number", (req, res) => {
   res.render('gbb2026_detail', {data: detail});
 });
 
+// ==============================
 // GBB Solo 歴代優勝者データ
+// ==============================
+
+// ==============================
+// GBB Solo 歴代優勝者データ
+// ==============================
 
 let champions = [
-  { id:1, year:2009, name:"Marzel", country:"スイス", note:"" },
-  { id:2, year:2010, name:"Marzel", country:"スイス", note:"" },
-  { id:3, year:2011, name:"SkilleR", country:"ブルガリア", note:"" },
-  { id:4, year:2012, name:"Ball-Zee", country:"イギリス", note:"" },
-  { id:5, year:2013, name:"Dharni", country:"シンガポール", note:"" },
-  { id:6, year:2014, name:"Dharni", country:"シンガポール", note:"" },
-  { id:7, year:2015, name:"Gene Shinozaki", country:"アメリカ", note:"" },
-  { id:8, year:2016, name:"Kenny Urban", country:"アメリカ", note:"" },
-  { id:9, year:2017, name:"NaPoM", country:"アメリカ", note:"" },
-  { id:10, year:2018, name:"Codfish", country:"オーストラリア", note:"" },
-  { id:11, year:2019, name:"D-low", country:"イギリス", note:"" },
-  { id:12, year:2020, name:"Zer0", country:"アゼルバイジャン", note:"オンライン大会" },
-  { id:13, year:2021, name:"Colaps", country:"フランス", note:"" },
-  { id:14, year:2023, name:"RIVER'", country:"フランス・コロンビア", note:"" },
-  { id:15, year:2024, name:"Julard", country:"フランス", note:"" },
-  { id:16, year:2025, name:"PACMax", country:"フランス", note:"" },
-  { id:17, year:2026, name:"RIVER'", country:"フランス・コロンビア", note:"" }
+  {
+    id: 1,
+    year: 2009,
+    name: "Marzel",
+    country: "スイス",
+    achievement: "2006 Swiss Beatbox Battle Solo 準優勝"
+  },
+  {
+    id: 2,
+    year: 2010,
+    name: "Marzel",
+    country: "スイス",
+    achievement: "2009 GBB Solo 優勝"
+  },
+  {
+    id: 3,
+    year: 2011,
+    name: "SkilleR",
+    country: "ブルガリア",
+    achievement: "2012 GBB Solo 準優勝"
+  },
+  {
+    id: 4,
+    year: 2012,
+    name: "Ball-Zee",
+    country: "イギリス",
+    achievement: "2013 UK Beatbox Championships Solo 優勝"
+  },
+  {
+    id: 5,
+    year: 2013,
+    name: "Dharni",
+    country: "シンガポール",
+    achievement: "2011 Vokal Total Emperor of the Mic 優勝"
+  },
+  {
+    id: 6,
+    year: 2014,
+    name: "Dharni",
+    country: "シンガポール",
+    achievement: "2013 GBB Solo 優勝"
+  },
+  {
+    id: 7,
+    year: 2015,
+    name: "Gene Shinozaki",
+    country: "アメリカ",
+    achievement: "2015 American Beatbox Championships 2v2 優勝（Spiderhorse）"
+  },
+  {
+    id: 8,
+    year: 2016,
+    name: "Kenny Urban",
+    country: "アメリカ",
+    achievement: "2015 USA Beatbox Championships Solo 準優勝"
+  },
+  {
+    id: 9,
+    year: 2017,
+    name: "NaPoM",
+    country: "アメリカ",
+    achievement: "2023 One One Battle International Solo 優勝"
+  },
+  {
+    id: 10,
+    year: 2018,
+    name: "Codfish",
+    country: "オーストラリア",
+    achievement: "2017 Australian Beatbox Championships Solo 優勝"
+  },
+  {
+    id: 11,
+    year: 2019,
+    name: "D-low",
+    country: "イギリス",
+    achievement: "2018 UK Beatbox Championships Solo 優勝，World Beatbox Classic Solo 優勝"
+  },
+  {
+    id: 12,
+    year: 2020,
+    name: "Zer0",
+    country: "アゼルバイジャン",
+    achievement: "GBB Online 2020 Solo 優勝"
+  },
+  {
+    id: 13,
+    year: 2021,
+    name: "Colaps",
+    country: "フランス",
+    achievement: "2021 One One Battle International Solo 優勝"
+  },
+  {
+    id: 14,
+    year: 2023,
+    name: "RIVER'",
+    country: "フランス・コロンビア",
+    achievement: "2023 Vokal Total Solo 優勝，2020 Florida Beatbox Battle Solo 優勝"
+  },
+  {
+    id: 15,
+    year: 2024,
+    name: "Julard",
+    country: "フランス",
+    achievement: "2023 GBB Under 18 優勝"
+  },
+  {
+    id: 16,
+    year: 2025,
+    name: "PACMax",
+    country: "フランス",
+    achievement: "2025 French Beatbox Championship Solo 優勝，BeatCity Japan Solo 優勝"
+  },
+  {
+    id: 17,
+    year: 2026,
+    name: "RIVER'",
+    country: "フランス・コロンビア",
+    achievement: "2023 Vokal Total Solo 優勝，2023 GBB Tag Team 優勝（Rogue Wave）"
+  }
 ];
 
+// ==============================
 // 一覧表示
+// ==============================
+
 app.get("/gbb_history", (req, res) => {
-  res.render('gbb_history', {data: champions});
+  res.render("gbb_history", {
+    data: champions
+  });
 });
 
+// ==============================
 // 新規登録フォーム
+// ==============================
+
 app.get("/gbb_history/new", (req, res) => {
-  res.render('gbb_history_form', {
+  res.render("gbb_history_form", {
     data: {},
     action: "/gbb_history",
     title: "新規登録"
   });
 });
 
+// ==============================
 // 新規登録処理
+// ==============================
+
 app.post("/gbb_history", (req, res) => {
   const newData = {
-    id: champions.length > 0 ? Math.max(...champions.map(x => x.id)) + 1 : 1,
+    id: champions.length > 0
+      ? Math.max(...champions.map(x => x.id)) + 1
+      : 1,
+
     year: Number(req.body.year),
     name: req.body.name,
     country: req.body.country,
-    note: req.body.note
+    achievement: req.body.achievement
   };
 
   champions.push(newData);
@@ -296,34 +418,51 @@ app.post("/gbb_history", (req, res) => {
   res.redirect("/gbb_history");
 });
 
+// ==============================
 // 編集フォーム
+// ==============================
+
 app.get("/gbb_history/:id/edit", (req, res) => {
   const id = Number(req.params.id);
+
   const detail = champions.find(x => x.id === id);
 
-  res.render('gbb_history_form', {
+  if (!detail) {
+    return res.redirect("/gbb_history");
+  }
+
+  res.render("gbb_history_form", {
     data: detail,
     action: "/gbb_history/" + id + "/update",
-    title: "編集"
+    title: "優勝者情報の編集"
   });
 });
 
+// ==============================
 // 更新処理
+// ==============================
+
 app.post("/gbb_history/:id/update", (req, res) => {
   const id = Number(req.params.id);
+
   const detail = champions.find(x => x.id === id);
 
-  if (detail) {
-    detail.year = Number(req.body.year);
-    detail.name = req.body.name;
-    detail.country = req.body.country;
-    detail.note = req.body.note;
+  if (!detail) {
+    return res.redirect("/gbb_history");
   }
+
+  detail.year = Number(req.body.year);
+  detail.name = req.body.name;
+  detail.country = req.body.country;
+  detail.achievement = req.body.achievement;
 
   res.redirect("/gbb_history/" + id);
 });
 
+// ==============================
 // 削除処理
+// ==============================
+
 app.post("/gbb_history/:id/delete", (req, res) => {
   const id = Number(req.params.id);
 
@@ -332,12 +471,202 @@ app.post("/gbb_history/:id/delete", (req, res) => {
   res.redirect("/gbb_history");
 });
 
+// ==============================
 // 詳細表示
+// ==============================
+
 app.get("/gbb_history/:id", (req, res) => {
   const id = Number(req.params.id);
+
   const detail = champions.find(x => x.id === id);
 
-  res.render('gbb_history_detail', {data: detail});
+  if (!detail) {
+    return res.redirect("/gbb_history");
+  }
+
+  res.render("gbb_history_detail", {
+    data: detail
+  });
+});
+
+// ==============================
+// FIFA男子世界ランキング TOP10
+// ==============================
+
+let fifaTeams = [
+  {
+    id:1,
+    country:"スペイン",
+    points:2004.48,
+    rank:1,
+    confederation:"UEFA（欧州サッカー連盟）",
+    worldCupWins:2
+  },
+  {
+    id:2,
+    country:"アルゼンチン",
+    points:1966.13,
+    rank:2,
+    confederation:"CONMEBOL（南米サッカー連盟）",
+    worldCupWins:3
+  },
+  {
+    id:3,
+    country:"フランス",
+    points:1950.82,
+    rank:3,
+    confederation:"UEFA（欧州サッカー連盟）",
+    worldCupWins:2
+  },
+  {
+    id:4,
+    country:"イングランド",
+    points:1938.90,
+    rank:4,
+    confederation:"UEFA（欧州サッカー連盟）",
+    worldCupWins:1
+  },
+  {
+    id:5,
+    country:"モロッコ",
+    points:1809.37,
+    rank:5,
+    confederation:"CAF（アフリカサッカー連盟）",
+    worldCupWins:0
+  },
+  {
+    id:6,
+    country:"ポルトガル",
+    points:1801.28,
+    rank:6,
+    confederation:"UEFA（欧州サッカー連盟）",
+    worldCupWins:0
+  },
+  {
+    id:7,
+    country:"ブラジル",
+    points:1800.91,
+    rank:7,
+    confederation:"CONMEBOL（南米サッカー連盟）",
+    worldCupWins:5
+  },
+  {
+    id:8,
+    country:"ベルギー",
+    points:1790.37,
+    rank:8,
+    confederation:"UEFA（欧州サッカー連盟）",
+    worldCupWins:0
+  },
+  {
+    id:9,
+    country:"オランダ",
+    points:1774.06,
+    rank:9,
+    confederation:"UEFA（欧州サッカー連盟）",
+    worldCupWins:0
+  },
+  {
+    id:10,
+    country:"コロンビア",
+    points:1735.90,
+    rank:10,
+    confederation:"CONMEBOL（南米サッカー連盟）",
+    worldCupWins:0
+  }
+];
+
+// FIFAランキング一覧
+app.get("/fifa", (req, res) => {
+  const data = [...fifaTeams].sort(
+    (a, b) => Number(a.rank) - Number(b.rank)
+  );
+
+  res.render("fifa", {data: data});
+});
+
+// 新規登録フォーム
+app.get("/fifa/new", (req, res) => {
+  res.render("fifa_form", {
+    data: {},
+    action: "/fifa",
+    title: "代表チームの新規登録"
+  });
+});
+
+// 新規登録処理
+app.post("/fifa", (req, res) => {
+  const newId = fifaTeams.length > 0
+    ? Math.max(...fifaTeams.map(x => x.id)) + 1
+    : 1;
+
+  const newData = {
+    id: newId,
+    country: req.body.country,
+    points: Number(req.body.points),
+    rank: Number(req.body.rank),
+    confederation: req.body.confederation,
+    worldCupWins: Number(req.body.worldCupWins)
+  };
+
+  fifaTeams.push(newData);
+
+  res.redirect("/fifa");
+});
+
+// 編集フォーム
+app.get("/fifa/:id/edit", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = fifaTeams.find(x => x.id === id);
+
+  if (!detail) {
+    return res.redirect("/fifa");
+  }
+
+  res.render("fifa_form", {
+    data: detail,
+    action: "/fifa/" + id + "/update",
+    title: "代表チーム情報の編集"
+  });
+});
+
+// 更新処理
+app.post("/fifa/:id/update", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = fifaTeams.find(x => x.id === id);
+
+  if (!detail) {
+    return res.redirect("/fifa");
+  }
+
+  detail.country = req.body.country;
+  detail.points = Number(req.body.points);
+  detail.rank = Number(req.body.rank);
+  detail.confederation = req.body.confederation;
+  detail.worldCupWins = Number(req.body.worldCupWins);
+
+  res.redirect("/fifa/" + id);
+});
+
+// 削除処理
+app.post("/fifa/:id/delete", (req, res) => {
+  const id = Number(req.params.id);
+
+  fifaTeams = fifaTeams.filter(x => x.id !== id);
+
+  res.redirect("/fifa");
+});
+
+// 詳細表示
+app.get("/fifa/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const detail = fifaTeams.find(x => x.id === id);
+
+  if (!detail) {
+    return res.redirect("/fifa");
+  }
+
+  res.render("fifa_detail", {data: detail});
 });
 
 app.get("/hello1", (req, res) => {

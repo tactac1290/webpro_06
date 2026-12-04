@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>FIFA男子世界ランキング TOP10</title>
+</head>
+<body>
+  <h2>FIFA男子世界ランキング TOP10</h2>
+  <p><a href="/fifa/new">新規登録</a></p>
+  <table border="1">
+    <tr>
+      <th>順位</th>
+      <th>国名</th>
+      <th>FIFAランキングポイント</th>
+    </tr>
+    <% for (let row of data) { %>
+    <tr>
+      <td><%= row.rank %>位</td>
+      <td><a href="/fifa/<%= row.id %>"><%= row.country %></a></td>
+      <td><%= Number(row.points).toFixed(2) %></td>
+    </tr>
+    <% } %>
+  </table>
+</body>
+</html>

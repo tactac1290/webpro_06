@@ -1,4 +1,4 @@
-<!Doctype html>
+<!DOCTYPE html>
 <html>
 <head>
   <meta charset="utf-8">
@@ -7,31 +7,23 @@
 <body>
   <h2>GBB2026 Solo Top 8 選手一覧</h2>
 
-新規登録
+  <p><a href="/gbb2026/new">新規登録</a></p>
 
   <table border="1">
     <tr>
-      <th>ID</th>
       <th>選手名</th>
       <th>国籍</th>
       <th>予選順位</th>
       <th>結果</th>
-      <th>編集</th>
     </tr>
-<% for (let row of data) { %>
-  <tr>
-    <td><%= row.id %></td>
-    <td>
-      <a href="/gbb2026/<%= row.id %>"><%= row.name %></a>
-    </td>
-    <td><%= row.country %></td>
-    <td><%= row.preliminary %>位</td>
-    <td><%= row.result %></td>
-    <td>
-      <a href="/gbb2026/<%= row.id %>/edit">編集</a>
-    </td>
-  </tr>
-<% } %>
+    <% for (let row of data) { %>
+      <tr>
+        <td><a href="/gbb2026/<%= row.id %>"><%= row.name %></a></td>
+        <td><%= row.country %></td>
+        <td><%= row.preliminary %>位</td>
+        <td><%= row.result %></td>
+      </tr>
+    <% } %>
   </table>
 </body>
 </html>
