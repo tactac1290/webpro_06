@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -181,18 +183,20 @@ app.get("/gbb2026/new", (req, res) => {
 
 // 新規登録処理
 app.post("/gbb2026", (req, res) => {
-  const newData = {
-    id: beatboxer.length + 1,
-    name: req.body.name,
-    country: req.body.country,
-    preliminary: req.body.preliminary,
-    technique: req.body.technique,
-    achievement: req.body.achievement,
-    result: req.body.result
-  };
+const newData = {
+id: beatboxer.length > 0
+? Math.max(...beatboxer.map(x => x.id)) + 1
+: 1,
+name: req.body.name,
+country: req.body.country,
+preliminary: req.body.preliminary,
+technique: req.body.technique,
+achievement: req.body.achievement,
+result: req.body.result
+};
 
-  beatboxer.push(newData);
-  res.redirect("/gbb2026");
+beatboxer.push(newData);
+res.redirect("/gbb2026");
 });
 
 // 編集フォーム
