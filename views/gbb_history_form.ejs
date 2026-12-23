@@ -13,25 +13,25 @@
     <p>
       年度：
       <input type="number" name="year"
-             value="<%= data.year || '' %>">
+             value="<%= data.year || '' %>" required>
     </p>
 
     <p>
       優勝者：
       <input type="text" name="name"
-             value="<%= data.name || '' %>">
+             value="<%= data.name || '' %>" required>
     </p>
 
     <p>
       国籍：
       <input type="text" name="country"
-             value="<%= data.country || '' %>">
+             value="<%= data.country || '' %>" required>
     </p>
 
     <p>
       主な成績：
       <input type="text" name="achievement"
-             value="<%= data.achievement || '' %>">
+             value="<%= data.achievement || '' %>" required>
     </p>
 
     <button type="submit">登録・更新</button>

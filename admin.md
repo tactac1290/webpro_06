@@ -12,7 +12,7 @@
 | GBB Solo 歴代優勝者 | GBB Solo の歴代優勝者の情報 | `http://localhost:8080/gbb_history` |
 | FIFA男子世界ランキング | FIFA 男子世界ランキング TOP10 の情報 | `http://localhost:8080/fifa` |
 
-各システムで、データの一覧・詳細表示、追加、編集、削除ができる。利用者の操作方法は、利用者向け仕様書を参照すること。各システムの内部の作りは、開発者向け仕様書（`spec_gbb2026.md`、`spec_gbb_history.md`、`spec_fifa.md`）を参照すること。
+各システムで、データの一覧・詳細表示、追加、編集、削除ができる。利用者の操作方法は、利用者向け仕様書（`user.md`）を参照すること。各システムの内部の作りは、開発者向け仕様書（`spec_gbb2026.md`、`spec_gbb_history.md`、`spec_fifa.md`）を参照すること。
 
 ## 2. 動作に必要なもの
 

@@ -36,7 +36,7 @@
 
   <form action="/gbb_history/<%= data.id %>/delete"
         method="post">
-    <button type="submit">削除</button>
+    <button type="submit" onclick="return confirm('この優勝者を削除しますか？')">削除</button>
   </form>
 
   <br>
